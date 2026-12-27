@@ -1,7 +1,7 @@
 import json
 
-from functions.create_json import write_json
-from functions.read_params import get_info
+from src.functions.create_json import write_json
+from src.functions.read_params import get_info
 
 
 def test_get_info_reads_json_from_data_directory():

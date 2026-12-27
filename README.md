@@ -1,0 +1,31 @@
+# ScrapInfo
+
+Proyecto independiente de extracción de productos y consulta mediante una API. La documentación completa está en [docs/Documentacion_ScrapInfo.md](docs/Documentacion_ScrapInfo.md).
+
+## Estructura del proyecto
+
+- `src/main.py`: proceso de extracción.
+- `src/functions/`: funciones de extracción y acceso a datos.
+- `src/api/`: aplicación FastAPI.
+- `src/atomic_update.py`: actualización transaccional usada por el notebook.
+- `tests/`: pruebas automatizadas.
+- `docs/`: documentación del proyecto.
+- `data/`: configuración de categorías y meses.
+- `execution_local/`: ejecución local mediante notebook.
+- `requirements.txt`: dependencias de Python.
+
+Los archivos de compatibilidad `main.py`, `atomic_update.py`, `api/main.py` y `functions/` mantienen las entradas e importaciones anteriores. WorkPanel sigue ejecutando el notebook desde `execution_local/`.
+
+## Desarrollo
+
+El flujo automatizado usa Python 3.14. En Windows, desde la raíz, puedes preparar y usar el entorno local así:
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pytest
+```
+
+Para levantar la API usa `.\.venv\Scripts\python.exe -m uvicorn api.main:app --reload`. La configuración de la base de datos, la API y el correo se describe en la documentación.
+
+**Importante:** ejecutar `python main.py` o el flujo automatizado modifica la base de datos configurada: elimina los registros existentes antes de cargar los nuevos. No lo ejecutes contra datos que no deban reemplazarse.

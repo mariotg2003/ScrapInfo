@@ -2,7 +2,7 @@ import pytest
 from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine, select
 from sqlalchemy.exc import IntegrityError
 
-from atomic_update import replace_products
+from src.atomic_update import replace_products
 
 
 @pytest.fixture

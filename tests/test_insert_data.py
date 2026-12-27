@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, MetaData, String, Table, create_engine
 
-from functions.insert_data import insert_data
+from src.functions.insert_data import insert_data
 
 
 def test_insert_data_writes_cleaned_values_to_database():
