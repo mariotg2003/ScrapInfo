@@ -1,0 +1,1 @@
+"""ScrapInfo application source."""

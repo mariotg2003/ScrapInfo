@@ -18,12 +18,13 @@ Centralizar ofertas de distintas categorias de hardware/perifericos en una sola 
 ## 3. Arquitectura General
 
 ### 3.1 Componentes
-- `main.py`: orquestador principal del scraping e insercion.
-- `functions/`: modulo de funciones auxiliares para acceso a BD, parseo, lectura de parametros y envio de correo.
+- `src/main.py`: orquestador principal del scraping e insercion.
+- `src/functions/`: funciones auxiliares para acceso a BD, parseo, lectura de parametros y envio de correo.
 - `data/pcComponentesData.json`: configuracion de URLs y selectores CSS usados por el parser.
 - `data/month.json`: mapeo de numero de mes a nombre en espanol para correos.
-- `api/main.py`: API REST con FastAPI y cliente Supabase.
+- `src/api/main.py`: API REST con FastAPI y cliente Supabase.
 - `execution_local/main.ipynb`: notebook de ejecucion y pruebas locales.
+- `main.py`, `atomic_update.py`, `api/` y `functions/`: entradas de compatibilidad para los comandos e importaciones anteriores.
 
 ### 3.2 Flujo de datos
 1. Se crea el engine SQLAlchemy y se define la tabla `Object`.
@@ -39,24 +40,32 @@ Centralizar ofertas de distintas categorias de hardware/perifericos en una sola 
 
 ```text
 ScrapInfo/
-|-- main.py
+|-- main.py                    Entrada compatible
+|-- atomic_update.py           Compatibilidad con el notebook
 |-- requirements.txt
-|-- api/
-|   `-- main.py
+|-- src/
+|   |-- main.py
+|   |-- atomic_update.py
+|   |-- api/
+|   |   `-- main.py
+|   `-- functions/
+|       |-- create_engine.py
+|       |-- create_json.py
+|       |-- delete_data.py
+|       |-- format_data.py
+|       |-- get_url.py
+|       |-- insert_data.py
+|       |-- read_params.py
+|       `-- send_email.py
+|-- api/                       Entrada compatible de la API
+|-- functions/                 Compatibilidad de importaciones
 |-- data/
 |   |-- month.json
 |   `-- pcComponentesData.json
+|-- docs/
+|-- tests/
 |-- execution_local/
-|   `-- main.ipynb
-`-- functions/
-    |-- create_engine.py
-    |-- create_json.py
-    |-- delete_data.py
-    |-- format_data.py
-    |-- get_url.py
-    |-- insert_data.py
-    |-- read_params.py
-    `-- send_email.py
+    `-- main.ipynb
 ```
 
 ## 5. Requisitos
@@ -168,30 +177,30 @@ Base URL local: `http://localhost:8000`
 
 ## 9. Detalle de Modulos
 
-### 9.1 `functions/create_engine.py`
+### 9.1 `src/functions/create_engine.py`
 - Crea el engine SQLAlchemy con `DATABASE_URL`.
 - Define la tabla `Object` (id, timestamps y campos de producto).
 
-### 9.2 `functions/get_url.py`
+### 9.2 `src/functions/get_url.py`
 - Llama a Scrape.do para obtener HTML renderizado.
 - Devuelve `BeautifulSoup` o `None` si falla.
 - `get_html_body_with_fallback` prueba la URL principal y, si falla, la URL de respaldo configurada. Si ninguna funciona, lanza un error.
 
-### 9.3 `functions/format_data.py`
+### 9.3 `src/functions/format_data.py`
 - Aplica selectores CSS configurables.
 - Extrae campos clave del producto y arma lista de diccionarios.
 
-### 9.4 `functions/insert_data.py`
+### 9.4 `src/functions/insert_data.py`
 - Limpia encoding de campos de texto.
 - Inserta registros en la tabla.
 
-### 9.5 `functions/delete_data.py`
+### 9.5 `src/functions/delete_data.py`
 - Elimina todos los registros de la tabla antes de una nueva carga.
 
-### 9.6 `functions/send_email.py`
+### 9.6 `src/functions/send_email.py`
 - Envia notificacion por Gmail con estado de ejecucion.
 
-### 9.7 `functions/read_params.py`
+### 9.7 `src/functions/read_params.py`
 - Carga archivos JSON de configuracion (`data/`).
 
 ## 10. Parametrizacion de Categorias y Selectores
@@ -241,6 +250,9 @@ Si PCComponentes cambia su HTML/CSS, normalmente solo necesitas actualizar este 
 ```bash
 # Instalar dependencias
 pip install -r requirements.txt
+
+# Ejecutar pruebas sin ejecutar el scraping
+python -m pytest
 
 # Ejecutar scraping
 python main.py

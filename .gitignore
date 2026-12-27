@@ -1,5 +1,9 @@
 /.env
+/.env.*
+!/.env.example
 /.venv
+__pycache__/
+.pytest_cache/
 /execution_local/main.ipynb
 /execution_local/
 /.execution_local

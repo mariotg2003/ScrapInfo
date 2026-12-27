@@ -1,4 +1,4 @@
-from functions import get_url
+from src.functions import get_url
 import pytest
 
 

@@ -1,7 +1,7 @@
 from bs4 import BeautifulSoup
 import pytest
 
-from functions.format_data import parser_data
+from src.functions.format_data import parser_data
 
 
 def test_parser_data_extracts_product_fields_and_optional_old_price():
