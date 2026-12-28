@@ -8,3 +8,8 @@ __pycache__/
 /execution_local/
 /.execution_local
 docs/*.pdf
+/desktop/node_modules/
+/desktop/dist/
+/desktop/src-tauri/target/
+/desktop/src-tauri/gen/
+/desktop/*.tsbuildinfo
