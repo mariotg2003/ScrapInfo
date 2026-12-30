@@ -35,6 +35,9 @@ main { padding: 36px clamp(20px, 5vw, 72px) 20px; }
 .category-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 25px 0 32px; }
 .category-nav a { padding: 9px 14px; background: #fff; border: 1px solid #e6ecf3; border-radius: 30px; color: #63748b; font-size: 12px; font-weight: 600; text-decoration: none; }
 .category-nav a:hover { color: #2b80c3; border-color: #9ec9e9; }
+.catalog-order { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 28px; }
+.catalog-order label { color: #61728a; font-size: 13px; font-weight: 700; }
+.catalog-order select { max-width: 100%; padding: 10px 12px; color: #17243b; background: #fff; border: 1px solid #dfe7f0; border-radius: 9px; font: inherit; font-size: 13px; }
 .product-section { scroll-margin-top: 20px; margin-bottom: 42px; }
 footer { border-top: 1px solid #e8edf4; color: #9aa8b8; font-size: 12px; padding: 24px clamp(20px, 5vw, 72px); }
 footer span { color: #3285ca; margin: 0 5px; }

@@ -32,7 +32,7 @@ Para levantar la API usa `.\.venv\Scripts\python.exe -m uvicorn api.main:app --r
 
 ## Aplicación de escritorio
 
-La carpeta `desktop/` contiene una aplicación Windows independiente del repositorio web, construida con Tauri. Se abre maximizada, muestra los productos de la API pública `https://scrapinfo.onrender.com` y permite iniciar la misma extracción mediante `execution_local/main.ipynb` que utiliza WorkPanel.
+La carpeta `desktop/` contiene una aplicación Windows independiente del repositorio web, construida con Tauri. Se abre maximizada, muestra los productos de la API pública `https://scrapinfo.onrender.com` y permite iniciar la misma extracción mediante `execution_local/main.ipynb` que utiliza WorkPanel. El selector de ordenación permite mostrar los productos de cada categoría por precio ascendente o descendente, o recuperar el orden original.
 
 Requiere Node.js, pnpm, Rust y los requisitos de Tauri para Windows (incluido WebView2). Para desarrollarla o generar el instalador:
 

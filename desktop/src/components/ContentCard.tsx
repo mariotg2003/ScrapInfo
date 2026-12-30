@@ -1,6 +1,9 @@
 import Card from './Card'
 import { useEffect, useState } from 'react';
+import { normalizePriceText } from '../utils/NormalizeNames';
 import './css/ContentCard.css'
+
+export type ProductOrder = 'original' | 'price-asc' | 'price-desc';
 
 interface Product {
     id: string;
@@ -10,11 +13,24 @@ interface Product {
   product_link: string;
 }
 
-function ContentCard({type, name} : {type: string, name: string}) {
-    return <ContentCardSection key={type} type={type} name={name} />;
+function priceValue(value: string | number): number | null {
+    if (typeof value === 'number') return Number.isFinite(value) && value >= 0 ? value : null;
+    if (typeof value !== 'string') return null;
+
+    const text = normalizePriceText(value).replace(/€/g, '').replace(/\s/g, '');
+    const normalized = text.includes(',')
+        ? text.replace(/\./g, '').replace(',', '.')
+        : text;
+    if (!/^\d+(?:\.\d+)?$/.test(normalized)) return null;
+    const price = Number(normalized);
+    return Number.isFinite(price) ? price : null;
 }
 
-function ContentCardSection({type, name} : {type: string, name: string}) {
+function ContentCard({type, name, order = 'original'} : {type: string, name: string, order?: ProductOrder}) {
+    return <ContentCardSection key={type} type={type} name={name} order={order} />;
+}
+
+function ContentCardSection({type, name, order} : {type: string, name: string, order: ProductOrder}) {
     const [data, setData] = useState<Product[]>([]);
     const [loading, setLoading] = useState(true);
 
@@ -48,6 +64,14 @@ function ContentCardSection({type, name} : {type: string, name: string}) {
         return () => { active = false; };
     }, [type]);
 
+  const products = order === 'original' ? data : [...data].sort((a, b) => {
+    const first = priceValue(a.product_price);
+    const second = priceValue(b.product_price);
+    if (first === null) return second === null ? 0 : 1;
+    if (second === null) return -1;
+    return order === 'price-asc' ? first - second : second - first;
+  });
+
   return (
     <>
     <p className="content-card-title">{name}</p>
@@ -66,7 +90,7 @@ function ContentCardSection({type, name} : {type: string, name: string}) {
             </div>
           ))}
         </>
-      ) : data.map((item: Product) => (
+      ) : products.map((item: Product) => (
         <Card key={item.id} data={item}/>
       ))}
     </div>

@@ -4,7 +4,7 @@ import App from '../src/App'
 
 const tauri = vi.hoisted(() => ({ invoke: vi.fn(), isTauri: vi.fn(() => true) }))
 vi.mock('@tauri-apps/api/core', () => tauri)
-vi.mock('../src/components/ContentCard', () => ({ default: ({ name }: { name: string }) => <p>{name}</p> }))
+vi.mock('../src/components/ContentCard', () => ({ default: ({ name, order }: { name: string, order: string }) => <p data-order={order}>{name}</p> }))
 
 beforeEach(() => {
   localStorage.clear()
@@ -62,5 +62,14 @@ describe('desktop execution', () => {
     tauri.isTauri.mockReturnValue(false)
     render(<App />)
     expect(screen.getByRole('button', { name: 'Ejecutar extracción' })).toBeDisabled()
+  })
+
+  it('applies the selected order to every category', () => {
+    tauri.isTauri.mockReturnValue(false)
+    const { container } = render(<App />)
+    fireEvent.change(screen.getByLabelText('Ordenar productos'), { target: { value: 'price-asc' } })
+    const categories = container.querySelectorAll('.product-section p')
+    expect(categories.length).toBeGreaterThan(0)
+    categories.forEach(category => expect(category).toHaveAttribute('data-order', 'price-asc'))
   })
 })

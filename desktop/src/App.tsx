@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { invoke, isTauri } from '@tauri-apps/api/core'
 import './App.css'
 import ContentCard from './components/ContentCard'
+import type { ProductOrder } from './components/ContentCard'
 import PcData from './data/PcComponentes.json'
 
 type RunStatus = { kind: 'running' | 'success' | 'error'; text: string }
@@ -13,6 +14,7 @@ function App() {
   const [path, setPath] = useState(() => localStorage.getItem('scrapinfo-path') ?? '')
   const [status, setStatus] = useState<RunStatus | null>(null)
   const [revision, setRevision] = useState(0)
+  const [order, setOrder] = useState<ProductOrder>('original')
 
   useEffect(() => {
     if (!desktop) return
@@ -88,9 +90,20 @@ function App() {
           <nav className="category-nav" aria-label="Categorías de productos">
             {sectionKeys.map(key => <a key={key} href={`#${key}`}>{sections[key]}</a>)}
           </nav>
+          <div className="catalog-order">
+            <label htmlFor="product-order">Ordenar productos</label>
+            <select id="product-order" value={order} onChange={event => {
+              const value = event.target.value
+              if (value === 'original' || value === 'price-asc' || value === 'price-desc') setOrder(value)
+            }}>
+              <option value="original">Orden original</option>
+              <option value="price-asc">Precio: de menor a mayor</option>
+              <option value="price-desc">Precio: de mayor a menor</option>
+            </select>
+          </div>
           {sectionKeys.map(key => (
             <section id={key} className="product-section" key={`${key}-${revision}`} aria-label={sections[key]}>
-              <ContentCard type={key} name={sections[key]} />
+              <ContentCard type={key} name={sections[key]} order={order} />
             </section>
           ))}
         </section>
